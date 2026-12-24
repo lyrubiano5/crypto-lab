@@ -14,7 +14,7 @@ permission:
     "git show*": allow
     "docker compose ps*": allow
     "docker compose logs*": allow
-    "docker compose run --rm backend pytest*": allow
+    "docker compose run --rm backend mvn test*": allow
     "docker compose run --rm frontend npm run build": allow
     "git commit*": deny
     "git push*": deny
@@ -46,7 +46,7 @@ review.
 2. Read the relevant application code, tests, Docker configuration, and project
    documentation.
 3. Run the backend test suite inside Docker using:
-   `docker compose run --rm backend pytest`
+   `docker compose run --rm backend mvn test`
 4. Open and test the frontend with the configured Playwright MCP. Verify the
    visible behavior, interactions, responsive layouts, and visual requirements.
    If Playwright cannot open the browser, stop immediately and report the

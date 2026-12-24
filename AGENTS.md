@@ -2,7 +2,7 @@
 
 ## Project
 
-- CryptoLab is a cryptocurrency analysis platform: a Python/FastAPI/pandas backend and a React/Lightweight Charts frontend for support and resistance levels.
+- CryptoLab is a cryptocurrency analysis platform: a Java/Spring Boot backend and a React/Lightweight Charts frontend for support and resistance levels.
 - Never commit secrets. .env is ignored; document every required environment variable in the README.
 
 ## Language
@@ -22,24 +22,26 @@ All dates and times in the project must be handled in UTC (UTC+0) across the fro
 ## Docker
 
 - The project must be fully dockerized. Backend, frontend, tests, and any other service run inside Docker containers.
-- Never install anything on the host machine: no pip install, npm install, global tools, or system packages outside a container.
+- Never install anything on the host machine: no Java, Maven, npm install, global tools, or system packages outside a container.
 - Dependencies are declared in the project's manifests and installed only inside Docker images.
 - Every command (run, test, lint, build) must be executed through Docker or Docker Compose, and documented that way in the README.
 
 ## Architecture
 
 - Use a modular architecture. Organize the code by feature/domain module, not by technical layer across the whole project.
-- Each module contains its own routes, logic, models, and tests, and exposes a clear interface to the rest of the application.
+- Each module is a Java package that contains its own controllers, services, and models, and exposes a clear interface to the rest of the application.
+- Tests live in `src/test/java` and mirror the package of the module they test.
 - Keep modules decoupled: shared code goes in a dedicated common/shared module, not copied between modules.
 
 ## Tests
 
+- Use JUnit 5, and Mockito for mocks.
 - Follow testing best practices: tests are independent, deterministic, and do not depend on execution order or external services. Mock external APIs.
 - Use one test class per endpoint, grouping all the test cases for that endpoint inside its class.
-- Fixtures go in conftest.py files, never inside test files:
-- One project-level conftest.py for fixtures shared across the whole project.
-- One conftest.py per module for fixtures shared only within that module.
-- Place each fixture at the narrowest level where it is shared.
+- Shared test data goes in dedicated fixture classes, never inside test classes:
+  - Fixtures shared across the whole project go in a common test package.
+  - Fixtures shared only within a module go in that module's test package.
+  - Place each fixture at the narrowest level where it is shared.
 
 ## MCP Servers
 

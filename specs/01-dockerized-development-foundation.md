@@ -1,6 +1,6 @@
 # SPEC 01 — Dockerized Development Foundation
 
-> **Status:** Draft
+> **Status:** Approved
 > **Depends on:** None
 > **Date:** 2026-12-22
 > **Objective:** Create a development-only Docker Compose project with a Vite/React frontend, a Spring Boot backend exposing one health endpoint, and containerized startup and verification commands.

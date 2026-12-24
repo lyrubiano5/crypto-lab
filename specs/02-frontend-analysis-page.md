@@ -1,6 +1,6 @@
 # SPEC 02 — Frontend Analysis Page
 
-> **Status:** Implemented
+> **Status:** Approved
 > **Depends on:** SPEC 01
 > **Date:** 2026-12-22
 > **Objective:** Add a clean CryptoLab analysis page with Bitcoin and configurable recent-day selectors, an empty price panel, and a non-functional Calculate button.

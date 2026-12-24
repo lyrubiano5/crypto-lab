@@ -35,7 +35,7 @@
 
 The page adds request and chart state to the existing analysis page:
 
-```js
+~~~js
 const analysisState = {
   selectedCurrency: "Bitcoin",
   selectedDay: "",
@@ -45,13 +45,13 @@ const analysisState = {
   resistances: null,
   errorMessage: "",
 };
-```
+~~~
 
 The frontend maps the visible `Bitcoin` selection to the API value `BTC`. The request URL has this shape:
 
-```text
+~~~text
 /levels?currency=BTC&day=2026-12-22
-```
+~~~
 
 Each candle is converted to the Lightweight Charts candlestick format using `open_time` converted to a UTC Unix timestamp in seconds, including the time component, and the API's numeric `open`, `high`, `low`, and `close` values. Every received three-minute candle is rendered as a separate candlestick. Each non-null support or resistance item creates one horizontal price line using its `price` and `strength` values. The strength is displayed in the line label or legend entry when supported by the chart implementation.
 
@@ -69,25 +69,25 @@ The visible request states are `idle`, `loading`, `success`, and `error`. A new 
 
 ## Acceptance criteria
 
-- [x] Clicking `Calculate` calls `GET /levels?currency=BTC&day=YYYY-MM-DD` with the selected UTC day.
-- [x] The visible `Bitcoin` selection is sent as the API value `BTC`.
-- [x] The `Calculate` button is disabled while the request is pending.
-- [x] Starting a new request clears all previously plotted candles and levels.
-- [x] The loading state is visible while the request is pending.
-- [x] Successful candles render as a Lightweight Charts candlestick series using the received OHLC values.
-- [x] All returned three-minute candles of the selected day render separately, each with its `open_time` converted to a UTC Unix timestamp in seconds, including the time component.
-- [x] The Vite development proxy forwards `/levels` requests to the backend service without backend changes.
-- [x] Support levels render as full-width horizontal lines in purple `#7C3AED`.
-- [x] Resistance levels render as full-width horizontal lines in blue `#1D4ED8`.
-- [x] The chart panel contains a legend explaining the support and resistance colors.
-- [x] A successful response with candles but no supports or resistances renders the candles without level lines.
-- [x] A successful response with no candles leaves the chart panel blank.
-- [x] A backend error leaves the chart panel blank.
-- [x] A backend error displays its exact `detail` message above the blank chart.
-- [x] Candle timestamps use UTC Unix seconds, including each candle's time, and do not use the browser or server local time zone.
-- [x] The existing page remains usable on desktop and mobile viewport widths.
-- [x] The frontend build completes successfully inside its Docker container.
-- [x] No backend files or backend behavior are changed by this spec.
+- [ ] Clicking `Calculate` calls `GET /levels?currency=BTC&day=YYYY-MM-DD` with the selected UTC day.
+- [ ] The visible `Bitcoin` selection is sent as the API value `BTC`.
+- [ ] The `Calculate` button is disabled while the request is pending.
+- [ ] Starting a new request clears all previously plotted candles and levels.
+- [ ] The loading state is visible while the request is pending.
+- [ ] Successful candles render as a Lightweight Charts candlestick series using the received OHLC values.
+- [ ] All returned three-minute candles of the selected day render separately, each with its `open_time` converted to a UTC Unix timestamp in seconds, including the time component.
+- [ ] The Vite development proxy forwards `/levels` requests to the backend service without backend changes.
+- [ ] Support levels render as full-width horizontal lines in purple `#7C3AED`.
+- [ ] Resistance levels render as full-width horizontal lines in blue `#1D4ED8`.
+- [ ] The chart panel contains a legend explaining the support and resistance colors.
+- [ ] A successful response with candles but no supports or resistances renders the candles without level lines.
+- [ ] A successful response with no candles leaves the chart panel blank.
+- [ ] A backend error leaves the chart panel blank.
+- [ ] A backend error displays its exact `detail` message above the blank chart.
+- [ ] Candle timestamps use UTC Unix seconds, including each candle's time, and do not use the browser or server local time zone.
+- [ ] The existing page remains usable on desktop and mobile viewport widths.
+- [ ] The frontend build completes successfully inside its Docker container.
+- [ ] No backend files or backend behavior are changed by this spec.
 
 ## Decisions
 

@@ -38,7 +38,7 @@ docker compose up --build
 ```
 
 The frontend is available at `http://localhost:5173` and the backend health
-endpoint is available at `http://localhost:8000/health`.
+endpoint is available at `http://localhost:8080/health`.
 
 ## Tests
 

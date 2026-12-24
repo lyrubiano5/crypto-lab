@@ -12,9 +12,9 @@ A personal platform for analyzing cryptocurrencies with trading techniques.
 ## Technologies
  
 **Backend**
-- Python
-- FastAPI
-- pandas
+- Java
+- Spring Boot
+- Maven
  
 **Frontend**
 - React
@@ -23,7 +23,7 @@ A personal platform for analyzing cryptocurrencies with trading techniques.
 ## Installation
 
 Install Docker Desktop or another Docker installation that provides Docker
-Compose v2. No host-installed Python or Node.js dependencies are required.
+Compose v2. No host-installed Java, Maven or Node.js dependencies are required.
 
 ## Environment Variables
 
@@ -45,23 +45,24 @@ endpoint is available at `http://localhost:8000/health`.
 Run the backend tests inside its Docker container:
 
 ```sh
-docker compose run --rm backend pytest
+docker compose run --rm backend mvn test
 ```
 
-Run the backend linter and formatter inside its Docker container:
+Check and format the backend code inside its Docker container:
 
 ```sh
-docker compose run --rm backend ruff check --fix .
-docker compose run --rm backend ruff format .
+docker compose run --rm backend mvn spotless:check
+docker compose run --rm backend mvn spotless:apply
 ```
 
 ## Project Structure
 
 ```text
 backend/
-  app/main.py       FastAPI application and health endpoint
-  tests/             Backend tests
-  Dockerfile         Python 3.12 development image
+  src/main/java/     Spring Boot application and health endpoint
+  src/test/java/     Backend tests
+  pom.xml            Maven dependencies and build configuration
+  Dockerfile         Java 21 development image
 frontend/
   src/               React application
   Dockerfile         Node 22 development image

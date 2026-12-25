@@ -93,7 +93,7 @@ For each sorted candidate after the first, calculate the absolute difference fro
 4. Implement strict peak and valley detection in the levels service using three candles on each side and excluding the first and last three candles; verify fixed candle sequences identify only the expected candidates.
 5. Implement sorted candidate grouping with `LEVEL_THRESHOLD_PERCENT`, raw arithmetic means, and strength counts; verify one support and one resistance are produced from fixed candles.
 6. Add Binance success, empty-response, malformed-response, transport-failure, and endpoint error handling; verify Binance failures return only the custom `502` error and empty days return the custom `404` error.
-7. Add endpoint tests in the levels test package using JUnit 5, `MockMvc`, mocked Binance responses and fixed candles, including one support, one resistance, Binance failure, empty data, malformed data, request parameters, and validation errors; verify no test calls Binance.
+7. Add endpoint tests in the levels test package using JUnit, `MockMvc`, mocked Binance responses and fixed candles, including one support, one resistance, Binance failure, empty data, malformed data, request parameters, and validation errors; verify no test calls Binance.
 8. Add the Spotless Maven plugin to `pom.xml`; run `mvn spotless:apply` and `mvn spotless:check` inside the backend container, then run the backend tests with `mvn test` and verify the endpoint remains runnable.
 
 ## Acceptance criteria

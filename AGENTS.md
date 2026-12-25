@@ -25,6 +25,9 @@ All dates and times in the project must be handled in UTC (UTC+0) across the fro
 - Never install anything on the host machine: no Java, Maven, npm install, global tools, or system packages outside a container.
 - Dependencies are declared in the project's manifests and installed only inside Docker images.
 - Every command (run, test, lint, build) must be executed through Docker or Docker Compose, and documented that way in the README.
+- Use temporary Docker containers with `docker run --rm`.
+- Remove only the temporary containers and images created during the current verification session.
+- Do not remove unrelated Docker containers, images, volumes, or networks.
 
 ## Architecture
 
@@ -35,7 +38,9 @@ All dates and times in the project must be handled in UTC (UTC+0) across the fro
 
 ## Tests
 
-- Use JUnit 5, and Mockito for mocks.
+- Use the JUnit Jupiter version managed by the Spring Boot parent.
+- For Spring Boot 4.2.1, the managed JUnit Jupiter version is 6.1.3.
+- Use Mockito for mocks.
 - Follow testing best practices: tests are independent, deterministic, and do not depend on execution order or external services. Mock external APIs.
 - Use one test class per endpoint, grouping all the test cases for that endpoint inside its class.
 - Shared test data goes in dedicated fixture classes, never inside test classes:

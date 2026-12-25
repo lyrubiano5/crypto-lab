@@ -13,7 +13,7 @@
 - Pin the frontend runtime to Node 22 and the backend runtime to Java 21.
 - Add a Vite/React frontend that serves a static CryptoLab title on port 5173.
 - Add a Spring Boot backend, built with Maven, that serves `GET /health` with the JSON response `{"status":"ok"}` on port 8080.
-- Add a backend test using JUnit 5 and Spring `MockMvc`.
+- Add a backend test using JUnit and Spring `MockMvc`.
 - Add containerized frontend build verification.
 - Document setup, environment variables, startup, tests, and build commands in `README.md`.
 
@@ -35,7 +35,7 @@ This foundation introduces no domain data structures. The only HTTP response con
 ## Implementation plan
 
 1. Create the backend Maven project with its `pom.xml`, pinned Java 21 Docker image, Spring Boot application class, and a controller for `GET /health`; verify it starts in its container and returns the defined JSON response.
-2. Add the health endpoint test using JUnit 5 and Spring `MockMvc`; verify the test runs inside the backend container without external services.
+2. Add the health endpoint test using JUnit and Spring `MockMvc`; verify the test runs inside the backend container without external services.
 3. Create the Vite/React application with pinned Node 22 Docker image and a static title; configure the Vite development server to listen on the Compose-accessible interface and verify the frontend container serves the page.
 4. Add the development `compose.yaml` with frontend and backend services, port mappings `5173:5173` and `8080:8080`, source mounts suitable for development, a named volume for the Maven cache, and only the dependencies required to run each service.
 5. Update `README.md` with the project structure, required environment variables, Docker prerequisites, Compose startup command, backend test command, and frontend build command; verify every documented command runs through Docker or Docker Compose.
@@ -60,7 +60,7 @@ This foundation introduces no domain data structures. The only HTTP response con
 - **Yes:** Development-only Docker Compose. Production packaging is deferred until deployment requirements exist.
 - **Yes:** Separate frontend and backend services with host ports 5173 and 8080. These are the default Vite and Spring Boot ports.
 - **Yes:** Java 21 and Node 22. Exact runtime generations are fixed for reproducible development containers.
-- **Yes:** JUnit 5 with Spring `MockMvc`. The endpoint test remains deterministic and does not require an external service.
+- **Yes:** JUnit with Spring `MockMvc`. The endpoint test remains deterministic and does not require an external service.
 - **No:** Spring Boot Actuator. Its health endpoint returns a different response, and one simple controller is enough.
 - **No:** Frontend health polling or API integration. The frontend-backend connection belongs to a later spec.
 - **No:** Linting. It was explicitly excluded from the requested verification scope.

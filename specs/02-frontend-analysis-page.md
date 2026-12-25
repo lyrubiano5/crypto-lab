@@ -1,6 +1,6 @@
 # SPEC 02 — Frontend Analysis Page
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** SPEC 01
 > **Date:** 2026-12-22
 > **Objective:** Add a clean CryptoLab analysis page with a Bitcoin selector, a styled calendar for recent days, an empty price panel, and a non-functional Calculate button.
@@ -55,23 +55,23 @@ The selectable range is derived at render time from the current UTC date and `DA
 
 ## Acceptance criteria
 
-- [ ] The frontend page displays the title `CryptoLab`.
-- [ ] The currency dropdown is visible and contains exactly one option: `Bitcoin`.
-- [ ] The day field is visible and has no selected day on initial page load.
-- [ ] Clicking the day field opens a popover calendar.
-- [ ] Choosing a day closes the calendar and displays the day in the field in `YYYY-MM-DD` format.
-- [ ] The calendar closes without changing the selection when the user presses Escape or clicks outside it.
-- [ ] The number of selectable days is controlled by one frontend constant named `DAYS_TO_SHOW` whose initial value is `30`.
-- [ ] Only today in UTC and the prior UTC calendar days within the configured range can be selected. Future and older days are disabled.
-- [ ] All day calculations use UTC (UTC+0), never the browser's or server's local time zone.
-- [ ] The calendar uses the same colors, typography, borders, and spacing as the rest of the page, not the default library or browser styles.
-- [ ] The calendar is fully visible and usable on desktop and mobile viewport widths.
-- [ ] The Calculate button is visible, enabled, and does not trigger a calculation or visible state change when clicked.
-- [ ] The price area is visible as a blank bordered box with no plotted data or placeholder text.
-- [ ] The page uses a clean dashboard layout that remains usable on desktop and mobile viewport widths.
-- [ ] The frontend makes no HTTP request to the backend.
-- [ ] The containerized frontend build completes successfully.
-- [ ] No backend files or backend behavior are changed by this spec.
+- [x] The frontend page displays the title `CryptoLab`.
+- [x] The currency dropdown is visible and contains exactly one option: `Bitcoin`.
+- [x] The day field is visible and has no selected day on initial page load.
+- [x] Clicking the day field opens a popover calendar.
+- [x] Choosing a day closes the calendar and displays the day in the field in `YYYY-MM-DD` format.
+- [x] The calendar closes without changing the selection when the user presses Escape or clicks outside it.
+- [x] The number of selectable days is controlled by one frontend constant named `DAYS_TO_SHOW` whose initial value is `30`.
+- [x] Only today in UTC and the prior UTC calendar days within the configured range can be selected. Future and older days are disabled.
+- [x] All day calculations use UTC (UTC+0), never the browser's or server's local time zone.
+- [x] The calendar uses the same colors, typography, borders, and spacing as the rest of the page, not the default library or browser styles.
+- [x] The calendar is fully visible and usable on desktop and mobile viewport widths.
+- [x] The Calculate button is visible, enabled, and does not trigger a calculation or visible state change when clicked.
+- [x] The price area is visible as a blank bordered box with no plotted data or placeholder text.
+- [x] The page uses a clean dashboard layout that remains usable on desktop and mobile viewport widths.
+- [x] The frontend makes no HTTP request to the backend.
+- [x] The containerized frontend build completes successfully.
+- [x] No backend files or backend behavior are changed by this spec.
 
 ## Decisions
 

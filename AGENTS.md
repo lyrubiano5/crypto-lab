@@ -39,7 +39,6 @@ All dates and times in the project must be handled in UTC (UTC+0) across the fro
 ## Tests
 
 - Use the JUnit Jupiter version managed by the Spring Boot parent.
-- For Spring Boot 4.2.1, the managed JUnit Jupiter version is 6.1.3.
 - Use Mockito for mocks.
 - Follow testing best practices: tests are independent, deterministic, and do not depend on execution order or external services. Mock external APIs.
 - Use one test class per endpoint, grouping all the test cases for that endpoint inside its class.
@@ -57,6 +56,10 @@ All dates and times in the project must be handled in UTC (UTC+0) across the fro
 ## QA Subagent
 
 - The project-local `qa` subagent reviews implemented specs against their acceptance criteria.
+- After the last step of a spec, tell the owner that QA is next and invoke the `qa` subagent automatically. Do not wait for the owner to ask.
+- When `qa` finishes, show the owner its full report table, including the evidence for each criterion. Never summarize it.
+- After showing the table, tell the owner to review it and change the spec status to `Implemented`.
+- Never change a spec status to `Implemented`. Only the owner does it.
 - It reads the code, runs backend tests through Docker, and verifies the frontend with Playwright, including browser console errors and screenshots when needed.
 - It may edit only acceptance-criteria checkbox markers in `specs/`; it must not modify code, tests, other spec content, project configuration, or Git state.
-- Its report separates criteria into `Meets`, `Fails`, and `Could Not Be Verified`; unverified criteria must never be marked as met.
+- Its report separates criteria into `Passed`, `Failed`, and `Not verified`; unverified criteria must never be marked as passed.

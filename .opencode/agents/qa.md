@@ -24,6 +24,9 @@ permission:
     "rm *": deny
     "rm .playwright-mcp/*": allow
     "rm -f .playwright-mcp/*": allow
+    "ls .playwright-mcp*": allow
+    "docker compose run --rm --build backend mvn test*": allow
+    "docker compose run --rm --build -v /app/dist frontend npm run build": allow
 ---
 
 You are the project's QA reviewer. Review an implemented spec and report whether

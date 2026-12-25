@@ -35,6 +35,7 @@ export default function LevelsPage() {
   const calendarRef = useRef(null);
   const chartContainerRef = useRef(null);
   const chartRef = useRef(null);
+  const hasPlottedData = status === 'success' && candles.length > 0;
   const today = getUtcToday();
   const firstSelectableDay = new TZDate(
     today.getUTCFullYear(),
@@ -155,17 +156,27 @@ export default function LevelsPage() {
             </button>
           </div>
 
-          <div className="price-panel" aria-label="Price chart area">
-            <div className="chart-legend" aria-label="Chart legend">
-              <span>
-                <span className="legend-swatch support-swatch" aria-hidden="true" />
-                Support
-              </span>
-              <span>
-                <span className="legend-swatch resistance-swatch" aria-hidden="true" />
-                Resistance
-              </span>
-            </div>
+          {status === 'loading' && (
+            <p className="request-status" role="status">Loading levels...</p>
+          )}
+
+          {status === 'error' && (
+            <p className="request-status request-error" role="alert">{errorMessage}</p>
+          )}
+
+          <div className={`price-panel${hasPlottedData ? '' : ' price-panel--blank'}`} aria-label="Price chart area">
+            {hasPlottedData && (
+              <div className="chart-legend" aria-label="Chart legend">
+                <span>
+                  <span className="legend-swatch support-swatch" aria-hidden="true" />
+                  Support
+                </span>
+                <span>
+                  <span className="legend-swatch resistance-swatch" aria-hidden="true" />
+                  Resistance
+                </span>
+              </div>
+            )}
             <div ref={chartContainerRef} className="chart-canvas" aria-label="Price chart" />
           </div>
         </section>

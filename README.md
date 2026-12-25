@@ -10,15 +10,16 @@ A personal platform for analyzing cryptocurrencies with trading techniques.
 - Draws the levels on an interactive candlestick chart.
  
 ## Technologies
- 
+
 **Backend**
-- Java
-- Spring Boot
+- Java 21
+- Spring Boot 4.2.1
 - Maven
- 
+
 **Frontend**
-- React
-- Lightweight Charts
+- Node 22
+- React 19.3.1
+- Vite 8.4.6
  
 ## Installation
 
@@ -34,25 +35,24 @@ This development foundation does not require any environment variables.
 Build and start the development services:
 
 ```sh
-docker compose up --build
+docker compose up --build -d
 ```
 
 The frontend is available at `http://localhost:5173` and the backend health
 endpoint is available at `http://localhost:8080/health`.
+
+Stop the development services:
+
+```sh
+docker compose down
+```
 
 ## Tests
 
 Run the backend tests inside its Docker container:
 
 ```sh
-docker compose run --rm backend mvn test
-```
-
-Check and format the backend code inside its Docker container:
-
-```sh
-docker compose run --rm backend mvn spotless:check
-docker compose run --rm backend mvn spotless:apply
+docker compose run --rm --build backend mvn test
 ```
 
 ## Project Structure
@@ -66,6 +66,7 @@ backend/
 frontend/
   src/               React application
   Dockerfile         Node 22 development image
+  package.json       Frontend dependencies and scripts
 compose.yaml         Development Compose services
 ```
 
@@ -74,7 +75,7 @@ compose.yaml         Development Compose services
 Verify the production frontend build inside its Docker container:
 
 ```sh
-docker compose run --rm frontend npm run build
+docker compose run --rm --build -v /app/dist frontend npm run build
 ```
  
 ## Disclaimer

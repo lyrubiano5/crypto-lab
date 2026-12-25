@@ -30,6 +30,7 @@ export function createLevelsChart(container) {
       borderColor: '#3a5558',
     },
   });
+  const levelLines = [];
   const candleSeries = chart.addSeries(CandlestickSeries, {
     upColor: '#80d5bd',
     downColor: '#ef8d8d',
@@ -45,6 +46,30 @@ export function createLevelsChart(container) {
       if (candles.length > 0) {
         chart.timeScale().fitContent();
       }
+    },
+    setLevels(supports, resistances) {
+      levelLines.forEach((line) => candleSeries.removePriceLine(line));
+      levelLines.length = 0;
+
+      supports?.forEach((level) => {
+        levelLines.push(candleSeries.createPriceLine({
+          price: Number(level.price),
+          color: '#7C3AED',
+          lineWidth: 2,
+          axisLabelVisible: true,
+          title: `Support (${level.strength})`,
+        }));
+      });
+
+      resistances?.forEach((level) => {
+        levelLines.push(candleSeries.createPriceLine({
+          price: Number(level.price),
+          color: '#1D4ED8',
+          lineWidth: 2,
+          axisLabelVisible: true,
+          title: `Resistance (${level.strength})`,
+        }));
+      });
     },
     remove() {
       chart.remove();

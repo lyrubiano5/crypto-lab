@@ -57,6 +57,10 @@ export default function LevelsPage() {
   }, [candles]);
 
   useEffect(() => {
+    chartRef.current?.setLevels(supports, resistances);
+  }, [supports, resistances]);
+
+  useEffect(() => {
     function closeCalendarOnOutsideClick(event) {
       if (!calendarRef.current?.contains(event.target)) {
         setIsCalendarOpen(false);
@@ -151,7 +155,19 @@ export default function LevelsPage() {
             </button>
           </div>
 
-          <div ref={chartContainerRef} className="price-panel" aria-label="Price chart area" />
+          <div className="price-panel" aria-label="Price chart area">
+            <div className="chart-legend" aria-label="Chart legend">
+              <span>
+                <span className="legend-swatch support-swatch" aria-hidden="true" />
+                Support
+              </span>
+              <span>
+                <span className="legend-swatch resistance-swatch" aria-hidden="true" />
+                Resistance
+              </span>
+            </div>
+            <div ref={chartContainerRef} className="chart-canvas" aria-label="Price chart" />
+          </div>
         </section>
       </div>
     </main>

@@ -177,11 +177,50 @@ h1 {
 }
 
 .price-panel {
+  position: relative;
+  overflow: hidden;
   min-height: clamp(18rem, 42vw, 28rem);
   margin-top: 1.5rem;
   border: 1px solid #2d4145;
   border-radius: 0.9rem;
   background: #111a1c;
+}
+
+.chart-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.chart-legend {
+  position: absolute;
+  z-index: 1;
+  top: 0.75rem;
+  left: 0.85rem;
+  display: flex;
+  gap: 1rem;
+  color: #d8e5e3;
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+.chart-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legend-swatch {
+  width: 0.8rem;
+  height: 0.18rem;
+  border-radius: 999px;
+}
+
+.support-swatch {
+  background: #7C3AED;
+}
+
+.resistance-swatch {
+  background: #1D4ED8;
 }
 
 @media (max-width: 640px) {

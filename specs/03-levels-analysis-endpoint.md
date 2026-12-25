@@ -1,6 +1,6 @@
 # SPEC 03 — Levels Analysis Endpoint
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** SPEC 01
 > **Date:** 2026-12-22
 > **Objective:** Add a UTC-aware backend endpoint that retrieves one day of Bitcoin candles from Binance and returns normalized candles with grouped support and resistance levels.
@@ -98,28 +98,28 @@ For each sorted candidate after the first, calculate the absolute difference fro
 
 ## Acceptance criteria
 
-- [ ] `GET /levels?currency=BTC&day=2026-12-22` is available.
-- [ ] The endpoint requests Binance with symbol `BTCUSDT`, interval `3m`, UTC day boundaries, and `limit=1000`.
-- [ ] The endpoint requests exactly one complete UTC calendar day.
-- [ ] Successful candles contain UTC ISO 8601 `open_time` and numeric `open`, `high`, `low`, `close`, and `volume` fields.
-- [ ] A peak is a candle whose high is strictly greater than the highs of the three preceding and three following candles.
-- [ ] A valley is a candle whose low is strictly lower than the lows of the three preceding and three following candles.
-- [ ] The first and last three candles cannot be detected as peaks or valleys.
-- [ ] Peaks and valleys are each sorted from lowest price to highest price before grouping.
-- [ ] The initial grouping threshold is configurable through `LEVEL_THRESHOLD_PERCENT = 0.002`.
-- [ ] A candidate joins the previous group when its distance from the previous candidate is less than or equal to `previousPrice * LEVEL_THRESHOLD_PERCENT`.
-- [ ] Each level price is the raw arithmetic mean of its group's candidate prices.
-- [ ] Each level strength equals the number of peaks or valleys in its group.
-- [ ] The response contains top-level `candles`, `supports`, and `resistances` fields.
-- [ ] Supports and resistances contain objects with exactly `price` and `strength`, or are `null` when no corresponding candidates exist.
-- [ ] Binance failure or timeout returns HTTP `502` with exactly `{"detail":"Error fetching currency data"}`.
-- [ ] A successful empty Binance response returns HTTP `404` with exactly `{"detail":"No data available for selected day"}`.
-- [ ] Missing or unsupported currencies and missing or invalid ISO dates return HTTP `400` with exactly `{"detail":"Invalid currency or day"}` without calling Binance.
-- [ ] The Binance client only makes the request; it contains no user input validation and no level calculations.
-- [ ] Endpoint tests use fixed candles and never call the real Binance API.
-- [ ] Tests cover one support, one resistance, Binance failure, empty data, malformed data, request parameters, and validation errors.
-- [ ] `mvn spotless:check` runs successfully inside the backend Docker container.
-- [ ] The frontend files are unchanged.
+- [x] `GET /levels?currency=BTC&day=2026-12-22` is available.
+- [x] The endpoint requests Binance with symbol `BTCUSDT`, interval `3m`, UTC day boundaries, and `limit=1000`.
+- [x] The endpoint requests exactly one complete UTC calendar day.
+- [x] Successful candles contain UTC ISO 8601 `open_time` and numeric `open`, `high`, `low`, `close`, and `volume` fields.
+- [x] A peak is a candle whose high is strictly greater than the highs of the three preceding and three following candles.
+- [x] A valley is a candle whose low is strictly lower than the lows of the three preceding and three following candles.
+- [x] The first and last three candles cannot be detected as peaks or valleys.
+- [x] Peaks and valleys are each sorted from lowest price to highest price before grouping.
+- [x] The initial grouping threshold is configurable through `LEVEL_THRESHOLD_PERCENT = 0.002`.
+- [x] A candidate joins the previous group when its distance from the previous candidate is less than or equal to `previousPrice * LEVEL_THRESHOLD_PERCENT`.
+- [x] Each level price is the raw arithmetic mean of its group's candidate prices.
+- [x] Each level strength equals the number of peaks or valleys in its group.
+- [x] The response contains top-level `candles`, `supports`, and `resistances` fields.
+- [x] Supports and resistances contain objects with exactly `price` and `strength`, or are `null` when no corresponding candidates exist.
+- [x] Binance failure or timeout returns HTTP `502` with exactly `{"detail":"Error fetching currency data"}`.
+- [x] A successful empty Binance response returns HTTP `404` with exactly `{"detail":"No data available for selected day"}`.
+- [x] Missing or unsupported currencies and missing or invalid ISO dates return HTTP `400` with exactly `{"detail":"Invalid currency or day"}` without calling Binance.
+- [x] The Binance client only makes the request; it contains no user input validation and no level calculations.
+- [x] Endpoint tests use fixed candles and never call the real Binance API.
+- [x] Tests cover one support, one resistance, Binance failure, empty data, malformed data, request parameters, and validation errors.
+- [x] `mvn spotless:check` runs successfully inside the backend Docker container.
+- [x] The frontend files are unchanged.
 
 ## Decisions
 

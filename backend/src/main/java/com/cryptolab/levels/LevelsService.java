@@ -36,4 +36,48 @@ public class LevelsService {
             throw new IllegalArgumentException("Malformed Binance candle response", exception);
         }
     }
+
+    public List<Double> findPeakPrices(List<Candle> candles) {
+        List<Double> peaks = new ArrayList<>();
+
+        for (int index = 3; index < candles.size() - 3; index++) {
+            double high = candles.get(index).high();
+            boolean isPeak = true;
+
+            for (int neighbor = index - 3; neighbor <= index + 3; neighbor++) {
+                if (neighbor != index && high <= candles.get(neighbor).high()) {
+                    isPeak = false;
+                    break;
+                }
+            }
+
+            if (isPeak) {
+                peaks.add(high);
+            }
+        }
+
+        return peaks;
+    }
+
+    public List<Double> findValleyPrices(List<Candle> candles) {
+        List<Double> valleys = new ArrayList<>();
+
+        for (int index = 3; index < candles.size() - 3; index++) {
+            double low = candles.get(index).low();
+            boolean isValley = true;
+
+            for (int neighbor = index - 3; neighbor <= index + 3; neighbor++) {
+                if (neighbor != index && low >= candles.get(neighbor).low()) {
+                    isValley = false;
+                    break;
+                }
+            }
+
+            if (isValley) {
+                valleys.add(low);
+            }
+        }
+
+        return valleys;
+    }
 }

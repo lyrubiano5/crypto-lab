@@ -3,6 +3,7 @@ import { DayPicker, TZDate } from 'react-day-picker';
 import 'react-day-picker/style.css';
 
 import { fetchLevels } from './api.js';
+import { createLevelsChart } from './levelsChart.js';
 import { DAYS_TO_SHOW } from '../../config.js';
 
 function getUtcToday() {
@@ -32,6 +33,8 @@ export default function LevelsPage() {
   const [resistances, setResistances] = useState(null);
   const [errorMessage, setErrorMessage] = useState('');
   const calendarRef = useRef(null);
+  const chartContainerRef = useRef(null);
+  const chartRef = useRef(null);
   const today = getUtcToday();
   const firstSelectableDay = new TZDate(
     today.getUTCFullYear(),
@@ -39,6 +42,19 @@ export default function LevelsPage() {
     today.getUTCDate() - DAYS_TO_SHOW + 1,
     'UTC',
   );
+
+  useEffect(() => {
+    chartRef.current = createLevelsChart(chartContainerRef.current);
+
+    return () => {
+      chartRef.current?.remove();
+      chartRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    chartRef.current?.setCandles(candles);
+  }, [candles]);
 
   useEffect(() => {
     function closeCalendarOnOutsideClick(event) {
@@ -135,7 +151,7 @@ export default function LevelsPage() {
             </button>
           </div>
 
-          <div className="price-panel" aria-label="Price chart area" />
+          <div ref={chartContainerRef} className="price-panel" aria-label="Price chart area" />
         </section>
       </div>
     </main>

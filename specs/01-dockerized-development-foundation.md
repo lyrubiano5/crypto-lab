@@ -1,6 +1,6 @@
 # SPEC 01 — Dockerized Development Foundation
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** None
 > **Date:** 2026-12-22
 > **Objective:** Create a development-only Docker Compose project with a Vite/React frontend, a Spring Boot backend exposing one health endpoint, and containerized startup and verification commands.
@@ -42,15 +42,15 @@ This foundation introduces no domain data structures. The only HTTP response con
 
 ## Acceptance criteria
 
-- [ ] `docker compose up` starts both the frontend and backend services without requiring host-installed Java, Maven or Node dependencies.
-- [ ] The frontend is reachable at `http://localhost:5173` and displays a static CryptoLab title.
-- [ ] `GET http://localhost:8080/health` returns HTTP 200 and exactly `{"status":"ok"}` as JSON.
-- [ ] The backend health test passes when run inside its Docker container with `mvn test`.
-- [ ] The frontend production build completes successfully inside its Docker container.
-- [ ] Java 21 and Node 22 are explicitly pinned in the respective Docker configurations.
-- [ ] `README.md` documents that no environment variables are required for this foundation, or lists every variable if implementation introduces one.
-- [ ] No frontend request is made to the backend health endpoint.
-- [ ] No linting command or production deployment configuration is required by this spec.
+- [x] `docker compose up` starts both the frontend and backend services without requiring host-installed Java, Maven or Node dependencies.
+- [x] The frontend is reachable at `http://localhost:5173` and displays a static CryptoLab title.
+- [x] `GET http://localhost:8080/health` returns HTTP 200 and exactly `{"status":"ok"}` as JSON.
+- [x] The backend health test passes when run inside its Docker container with `mvn test`.
+- [x] The frontend production build completes successfully inside its Docker container.
+- [x] Java 21 and Node 22 are explicitly pinned in the respective Docker configurations.
+- [x] `README.md` documents that no environment variables are required for this foundation, or lists every variable if implementation introduces one.
+- [x] No frontend request is made to the backend health endpoint.
+- [x] No linting command or production deployment configuration is required by this spec.
 
 ## Decisions
 

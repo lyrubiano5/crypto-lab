@@ -2,6 +2,7 @@
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   color: #e8edf2;
   background: #101315;
+  font-synthesis: none;
 }
 
 * {
@@ -15,16 +16,22 @@ body {
 }
 
 .page-shell {
-  display: grid;
+  display: flex;
+  align-items: center;
   min-height: 100vh;
-  place-content: center;
-  padding: 2rem;
-  background: radial-gradient(circle at 50% 42%, #23343a 0, #101315 48%);
-  text-align: center;
+  padding: clamp(1.25rem, 4vw, 4rem);
+  background:
+    radial-gradient(circle at 15% 0%, #1e3c3c 0, transparent 42%),
+    #101315;
+}
+
+.dashboard {
+  width: min(100%, 72rem);
+  margin: 0 auto;
 }
 
 .eyebrow {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.9rem;
   color: #80d5bd;
   font-size: 0.75rem;
   font-weight: 700;
@@ -35,7 +42,163 @@ body {
 h1 {
   margin: 0;
   color: #f5f7f8;
-  font-size: clamp(3.5rem, 12vw, 8rem);
-  letter-spacing: -0.08em;
-  line-height: 0.9;
+  font-size: clamp(2.5rem, 6vw, 4.75rem);
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+.analysis-card {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #2d4145;
+  border-radius: 1.25rem;
+  background: rgb(18 27 29 / 88%);
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 22%);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(12rem, 1fr) auto;
+  gap: 1rem;
+  align-items: end;
+  text-align: left;
+}
+
+.controls label,
+.day-picker {
+  display: grid;
+  position: relative;
+  gap: 0.5rem;
+  color: #a8b9bb;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.controls select,
+.day-picker > button,
+.controls > button {
+  min-height: 3rem;
+  border: 1px solid #3a5558;
+  border-radius: 0.65rem;
+  color: #edf6f4;
+  font: inherit;
+  font-size: 0.95rem;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+}
+
+.controls select,
+.day-picker > button {
+  padding: 0.75rem 0.9rem;
+  background: #172326;
+}
+
+.controls select:focus-visible,
+.day-picker > button:focus-visible,
+.controls > button:focus-visible {
+  outline: 2px solid #80d5bd;
+  outline-offset: 2px;
+}
+
+.day-picker > button {
+  cursor: pointer;
+}
+
+.day-picker > button::after {
+  content: '▾';
+  float: right;
+  color: #80d5bd;
+}
+
+.controls > button {
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+  background: #80d5bd;
+  border-color: #80d5bd;
+  color: #10211f;
+  font-weight: 800;
+  text-align: center;
+}
+
+.controls > button:hover {
+  background: #9be4d0;
+  border-color: #9be4d0;
+}
+
+.day-picker [role='dialog'] {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 0.55rem);
+  left: 0;
+  padding: 0.7rem;
+  border: 1px solid #3a5558;
+  border-radius: 0.85rem;
+  background: #172326;
+  box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 42%);
+}
+
+.rdp-root {
+  --rdp-accent-color: #80d5bd;
+  --rdp-accent-background-color: #27524b;
+  --rdp-background-color: #27524b;
+  --rdp-day_button-border-radius: 0.45rem;
+  --rdp-day_button-height: 2.25rem;
+  --rdp-day_button-width: 2.25rem;
+  --rdp-selected-border: 2px solid #80d5bd;
+  --rdp-disabled-opacity: 0.28;
+  color: #d8e5e3;
+  font-size: 0.82rem;
+}
+
+.rdp-month_caption {
+  color: #f5f7f8;
+  font-weight: 800;
+}
+
+.rdp-weekday {
+  color: #80d5bd;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.rdp-day_button {
+  color: #d8e5e3;
+}
+
+.rdp-day_button:hover:not(:disabled) {
+  background: #294247;
+}
+
+.rdp-chevron {
+  fill: #80d5bd;
+}
+
+.price-panel {
+  min-height: clamp(18rem, 42vw, 28rem);
+  margin-top: 1.5rem;
+  border: 1px solid #2d4145;
+  border-radius: 0.9rem;
+  background: #111a1c;
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    align-items: flex-start;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .controls > button {
+    width: 100%;
+  }
+
+  .day-picker [role='dialog'] {
+    right: 0;
+    left: auto;
+  }
 }

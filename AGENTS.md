@@ -25,6 +25,8 @@ All dates and times in the project must be handled in UTC (UTC+0) across the fro
 - Never install anything on the host machine: no Java, Maven, npm install, global tools, or system packages outside a container.
 - Dependencies are declared in the project's manifests and installed only inside Docker images.
 - Every command (run, test, lint, build) must be executed through Docker or Docker Compose, and documented that way in the README.
+- Run backend tests only with `docker compose run --rm --build backend mvn test`, which reuses the Maven cache. Do not create separate images with `docker build` for tests.
+- Stop the project's services with `docker compose down` only. Never use `--rmi` or `--volumes`, because they delete the project's images and the Maven cache.
 - Use temporary Docker containers with `docker run --rm`.
 - Remove only the temporary containers and images created during the current verification session.
 - Do not remove unrelated Docker containers, images, volumes, or networks.
@@ -56,7 +58,8 @@ All dates and times in the project must be handled in UTC (UTC+0) across the fro
 ## QA Subagent
 
 - The project-local `qa` subagent reviews implemented specs against their acceptance criteria.
-- After the last step of a spec, tell the owner that QA is next and invoke the `qa` subagent automatically. Do not wait for the owner to ask.
+- After the last step of a spec, stop and ask the owner to review that step, and ask whether you can invoke the `qa` subagent.
+- Invoke `qa` only after the owner approves. The owner does not need to call it.
 - When `qa` finishes, show the owner its full report table, including the evidence for each criterion. Never summarize it.
 - After showing the table, tell the owner to review it and change the spec status to `Implemented`.
 - Never change a spec status to `Implemented`. Only the owner does it.

@@ -2,6 +2,7 @@ package com.cryptolab.levels;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.JsonNode;
@@ -9,6 +10,8 @@ import tools.jackson.databind.ObjectMapper;
 
 @Service
 public class LevelsService {
+
+    public static final double LEVEL_THRESHOLD_PERCENT = 0.002;
 
     private final ObjectMapper objectMapper;
 
@@ -79,5 +82,39 @@ public class LevelsService {
         }
 
         return valleys;
+    }
+
+    public List<Level> groupLevels(List<Double> candidates) {
+        if (candidates.isEmpty()) {
+            return null;
+        }
+
+        List<Double> sortedCandidates = new ArrayList<>(candidates);
+        sortedCandidates.sort(Comparator.naturalOrder());
+
+        List<Level> levels = new ArrayList<>();
+        List<Double> currentGroup = new ArrayList<>();
+        currentGroup.add(sortedCandidates.getFirst());
+
+        for (int index = 1; index < sortedCandidates.size(); index++) {
+            double previousPrice = sortedCandidates.get(index - 1);
+            double currentPrice = sortedCandidates.get(index);
+
+            if (currentPrice - previousPrice <= previousPrice * LEVEL_THRESHOLD_PERCENT) {
+                currentGroup.add(currentPrice);
+            } else {
+                levels.add(toLevel(currentGroup));
+                currentGroup = new ArrayList<>();
+                currentGroup.add(currentPrice);
+            }
+        }
+
+        levels.add(toLevel(currentGroup));
+        return levels;
+    }
+
+    private Level toLevel(List<Double> prices) {
+        double sum = prices.stream().mapToDouble(Double::doubleValue).sum();
+        return new Level(sum / prices.size(), prices.size());
     }
 }

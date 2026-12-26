@@ -1,6 +1,6 @@
 # SPEC 04 — Frontend Backend Chart Integration
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** SPEC 02, SPEC 03
 > **Date:** 2026-12-22
 > **Objective:** Connect the analysis page to the levels endpoint and render returned Bitcoin candles, support levels, resistance levels, loading states, and backend errors.
@@ -79,7 +79,7 @@ The visible request states are `idle`, `loading`, `success`, and `error`. A new 
 - [x] The Vite development proxy forwards `/levels` requests to the backend service without backend changes.
 - [x] Support levels render as full-width horizontal lines in purple `#7C3AED`.
 - [x] Resistance levels render as full-width horizontal lines in blue `#1D4ED8`.
-- [ ] The chart panel contains a legend explaining the support and resistance colors.
+- [x] The chart panel contains a legend explaining the support and resistance colors.
 - [x] A successful response with candles but no supports or resistances renders the candles without level lines.
 - [x] A successful response with no candles leaves the chart panel blank.
 - [x] A backend error leaves the chart panel blank.

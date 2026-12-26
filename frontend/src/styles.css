@@ -212,7 +212,7 @@ h1 {
 
 .chart-legend {
   position: absolute;
-  z-index: 1;
+  z-index: 10;
   top: 0.75rem;
   left: 0.85rem;
   display: flex;
